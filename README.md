@@ -1,50 +1,31 @@
-# Welcome to your Expo app 👋
+# 🐝 WorkHive
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Personal productivity app — Expo Router + TypeScript + Redux Toolkit + Firebase
 
-## Get started
+## Setup
 
-1. Install dependencies
+1. `npm install`
+2. Open `lib/firebase.ts` → paste your Firebase config
+3. Enable **Auth (Email/Password)**, **Firestore**, **Storage** in Firebase Console
+4. `npx expo start`
 
-   ```bash
-   npm install
-   ```
-
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+## Folder Structure
+```
+app/
+  auth/         landing.tsx  login.tsx  register.tsx
+  (tabs)/       _layout.tsx  index.tsx  tasks.tsx  notes.tsx  profile.tsx
+  _layout.tsx   index.tsx
+assets/images/
+components/
+constants/      theme.ts
+hooks/          hooks.ts  useAuthListener.ts
+lib/            firebase.ts
+store/          index.ts  authSlice.ts  tasksSlice.ts  notesSlice.ts
+types/          index.ts
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## Firestore Indexes Needed
+- `tasks`: uid (asc) + createdAt (desc)
+- `notes`: uid (asc) + updatedAt (desc)
 
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Click the auto-generated link in terminal when you first open Tasks/Notes.

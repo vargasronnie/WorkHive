@@ -1,35 +1,36 @@
+// app/(tabs)/_layout.tsx
 import { Tabs } from 'expo-router';
-import React from 'react';
+import { Ionicons } from '@expo/vector-icons';
+import { Colors } from '../../constants/theme';
 
-import { HapticTab } from '@/components/haptic-tab';
-import { IconSymbol } from '@/components/ui/icon-symbol';
-import { Colors } from '@/constants/theme';
-import { useColorScheme } from '@/hooks/use-color-scheme';
-
-export default function TabLayout() {
-  const colorScheme = useColorScheme();
-
+export default function TabsLayout() {
   return (
     <Tabs
-      screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
-        headerShown: false,
-        tabBarButton: HapticTab,
-      }}>
-      <Tabs.Screen
-        name="index"
-        options={{
-          title: 'Home',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
-        }}
-      />
-      <Tabs.Screen
-        name="explore"
-        options={{
-          title: 'Explore',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
-        }}
-      />
+      screenOptions={({ route }) => ({
+        headerStyle: { backgroundColor: Colors.bgSecondary, borderBottomWidth: 1, borderBottomColor: Colors.border } as any,
+        headerTitleStyle: { fontWeight: '600', color: Colors.textPrimary, fontSize: 16 },
+        headerShadowVisible: false,
+        tabBarStyle: { backgroundColor: Colors.bgSecondary, borderTopWidth: 1, borderTopColor: Colors.border, height: 60, paddingBottom: 6 },
+        tabBarActiveTintColor: Colors.textPrimary,
+        tabBarInactiveTintColor: Colors.textMuted,
+        tabBarLabelStyle: { fontSize: 11, fontWeight: '500', marginBottom: 2 },
+        tabBarIcon: ({ focused, color }) => {
+          const icons: Record<string, [string, string]> = {
+            index:   ['grid',          'grid-outline'],
+            tasks:   ['checkbox',      'checkbox-outline'],
+            notes:   ['document-text', 'document-text-outline'],
+            profile: ['person-circle', 'person-circle-outline'],
+          };
+          const [active, inactive] = icons[route.name] ?? ['apps', 'apps-outline'];
+          return <Ionicons name={(focused ? active : inactive) as any} size={20} color={focused ? Colors.primaryLight : color} />;
+        },
+        tabBarActiveBackgroundColor: 'transparent',
+      })}
+    >
+      <Tabs.Screen name="index"   options={{ title: 'Dashboard' }} />
+      <Tabs.Screen name="tasks"   options={{ title: 'Tasks' }} />
+      <Tabs.Screen name="notes"   options={{ title: 'Notes' }} />
+      <Tabs.Screen name="profile" options={{ title: 'Profile' }} />
     </Tabs>
   );
 }
